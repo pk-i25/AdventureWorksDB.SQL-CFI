@@ -1,6 +1,6 @@
 # AdventureWorks Data Base Work — SQL Portfolio
 
-A read-only, browser-based viewer for the supplied AdventureWorks SQL exercises.
+A read only, browser based viewer for the supplied AdventureWorks SQL exercises.
 
 ## Preview locally
 Open `index.html` in a modern web browser.
