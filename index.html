@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AdventureWorks SQL exercises portfolio covering data extraction, joins, subqueries, aggregation, and database analysis.">
+<title>AdventureWorks Data Base Work | SQL Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2d;--panel2:#0e1728;--line:#23314a;--muted:#91a0b8;--text:#e8eef8;--accent:#71b7ff;--accent2:#8dd6c2;--gold:#e9c77b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#172b48 0%,transparent 65%),var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}.shell{max-width:1440px;margin:0 auto;padding:30px 28px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;color:#c8d5e8;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.brandmark{width:34px;height:34px;border:1px solid #355273;border-radius:10px;display:grid;place-items:center;background:#13243b;color:var(--accent)}
+.status{font-size:12px;color:#a8b8cd;border:1px solid var(--line);padding:7px 11px;border-radius:99px;background:#101a2b}
+.hero{padding:34px 36px 30px;border:1px solid #2b3d58;border-radius:20px;background:linear-gradient(120deg,rgba(23,42,67,.94),rgba(15,25,43,.96));box-shadow:0 18px 60px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(113,183,255,.12);border-radius:50%;right:-55px;top:-150px;box-shadow:0 0 0 35px rgba(113,183,255,.025),0 0 0 75px rgba(113,183,255,.02)}
+.eyebrow{color:var(--accent2);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px;max-width:800px}
+.subtitle{font-size:14px;color:#a9c0da;letter-spacing:.025em;margin:0 0 18px}
+.intro{max-width:760px;color:#d1dbea;font-size:15px;line-height:1.7;margin:0}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.pill{font-size:11px;color:#c5d7eb;border:1px solid #354c69;background:#12243b;padding:7px 10px;border-radius:7px}
+.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;margin-top:20px;align-items:stretch}
+.sidebar,.editor{border:1px solid var(--line);border-radius:16px;background:rgba(16,25,43,.94);overflow:hidden;min-width:0}
+.side-head{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.side-title{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.count{font:11px "DM Mono",monospace;color:var(--muted);background:#1a2940;padding:4px 7px;border-radius:6px}
+.search{width:100%;margin-top:13px;border:1px solid #2b3c56;background:#0c1525;color:var(--text);padding:10px 11px;border-radius:8px;outline:none;font-size:12px}
+.search:focus{border-color:#5a9ad4;box-shadow:0 0 0 3px rgba(113,183,255,.1)}
+.file-list{padding:10px;max-height:640px;overflow:auto}
+.group-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#71839d;font-weight:700;padding:13px 9px 7px}
+.file{width:100%;border:0;background:transparent;color:#aebbd0;text-align:left;padding:10px 10px;border-radius:8px;display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:12px;line-height:1.4}
+.file:hover{background:#18263b;color:#e9f1fb}.file.active{background:#1b3552;color:#eaf4ff;box-shadow:inset 2px 0 0 var(--accent)}
+.file-icon{color:#78b9f0;font:11px "DM Mono",monospace;padding-top:1px}
+.file-name{overflow-wrap:anywhere}
+.editor-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);background:#121e32}
+.tab{font-size:12px;color:#dce8f7;display:flex;align-items:center;gap:8px;min-width:0}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);flex:none}
+.actions{display:flex;gap:8px;flex:none}
+.action{border:1px solid #344761;background:#17263c;color:#c5d4e7;border-radius:7px;padding:7px 10px;font-size:11px;cursor:pointer}
+.action:hover{border-color:#6b9fc9;color:#fff}
+.file-info{display:flex;gap:10px;align-items:center;padding:12px 17px;border-bottom:1px solid #1d2a40;color:#91a2bb;font-size:11px}
+.tag{color:#a6d8d0;background:#16332f;border:1px solid #245047;border-radius:5px;padding:3px 7px}
+.code-wrap{overflow:auto;max-height:690px;background:#0c1423}
+.code{margin:0;padding:18px 0 24px;font:12px/1.75 "DM Mono",Consolas,monospace;min-width:max-content;white-space:pre}
+.line{display:flex;min-height:21px}.ln{display:inline-block;width:54px;padding:0 14px 0 0;text-align:right;color:#50617a;user-select:none;border-right:1px solid #1d2a40;margin-right:17px;flex:none}
+.src{padding-right:28px;color:#d8e3f2}
+.comment{color:#8193a9;font-style:italic}.keyword{color:#83bfff}.string{color:#b8dba8}.number{color:#e9c77b}.function{color:#d8a8f2}.operator{color:#e3a8a8}
+.empty{padding:36px;text-align:center;color:var(--muted);font-size:13px}
+.footer{display:flex;justify-content:space-between;gap:14px;margin-top:16px;color:#71839d;font-size:11px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.file-list{max-height:250px}.code-wrap{max-height:520px}.shell{padding:18px 14px 34px}.hero{padding:26px 22px}.topbar{margin-bottom:18px}}
+@media(max-width:520px){.status{display:none}.editor-top{align-items:flex-start}.actions{flex-direction:column}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">⌘</span><span>SQL Portfolio / AdventureWorks</span></div>
+    <div class="status">● Read-only workspace</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Database querying &amp; analysis</div>
+    <h1>AdventureWorks Data Base Work</h1>
+    <p class="subtitle">SQL &nbsp;|&nbsp; Data Extraction &nbsp;|&nbsp; Database Analysis</p>
+    <p class="intro">A collection of SQL exercises demonstrating database querying, data extraction, and analytical capabilities. AdventureWorksDB from CFI.</p>
+    <div class="hero-meta">
+      <span class="pill">AdventureWorksDB</span><span class="pill" id="query-count">10 SQL exercises</span><span class="pill">SQL Server / T-SQL</span>
+    </div>
+  </section>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="side-title"><span>EXPLORER</span><span class="count" id="file-count">10 files</span></div>
+        <input class="search" id="search" type="search" placeholder="Search queries..." aria-label="Search queries">
+      </div>
+      <nav class="file-list" id="file-list" aria-label="SQL files"></nav>
+    </aside>
+    <section class="editor" aria-label="SQL code viewer">
+      <div class="editor-top">
+        <div class="tab"><span class="tab-dot"></span><span id="active-name">JOIN.sql</span></div>
+        <div class="actions"><button class="action" id="copy">Copy SQL</button><button class="action" id="download">Download file</button></div>
+      </div>
+      <div class="file-info"><span class="tag" id="category">Joins</span><span id="line-count">0 lines</span><span>View only</span></div>
+      <div class="code-wrap"><pre class="code" id="code" aria-label="SQL source code"></pre></div>
+    </section>
+  </main>
+  <footer class="footer"><span>AdventureWorksDB · CFI learning exercises</span><span>Source queries are presented as supplied.</span></footer>
+</div>
+<script>
+const files = [{"name": "JOIN.sql", "filename": "JOIN.sql", "content": "--Uses Inner Join to pull rows from FactInternetSales and DimProduct.\r\n\t--Sets results to be matches in rows from both tables with matching ProductKey\r\n\t-- Returns product name, color, salesamount, and Statusk\r\nSELECT\r\n    dp.EnglishProductName,\r\n    dp.Color,\r\n    SUM(fs.SalesAmount) AS TotalRevenue,\r\n    dp.[Status],\r\n    ISNULL(dp.Size, 0) AS Size \r\nFROM FactInternetSales AS fs\r\n     INNER JOIN DimProduct AS dp\r\n        ON fs.ProductKey = dp.ProductKey\r\nWHERE dp.[Status] = N'Current'\r\nGROUP BY\r\n    dp.EnglishProductName,\r\n    dp.Color,\r\n    dp.[Status],\r\n    dp.Size\r\nORDER BY TotalRevenue DESC;\r\n\r\n--Using join to link columns from multiple table in one query\r\n\t--Uses Inner join to pull colums from table FactInternetSales, FactInternetSalesReason, and DimSalesReason.\r\nSELECT \r\nfs.SalesOrderNumber AS InvoiceNumber,\r\ndsR.SalesReasonReasonType AS SaleReason\r\n\r\nFROM FactInternetSales AS fs\r\n    INNER JOIN FactInternetSalesReason AS fsr   \r\n    ON fs.SalesOrderNumber = fsr.SalesOrderNumber\r\n    INNER JOIN DimSalesReason AS dsr  \r\n    ON fsr.SalesReasonKey = dsr.SalesReasonKey\r\n\r\nWHERE dsR.SalesReasonReasonType IN ('Promotion', 'Marketing')\r\nGROUP BY fs.SalesOrderNumber, dsR.SalesReasonReasonType", "category": "Joins"}, {"name": "Exercise 4a. CFI", "filename": "Exercise_4a.sql", "content": "--Using Joins to summarize top 5 sales subcategries along with by sales amount, showing only sales in the US made with $.\r\nSELECT TOP 5\r\n    dp.EnglishProductName AS Name,\r\n    dp.[Status] AS [Status],\r\n    SUM(fs.SalesAmount) AS TotalSales,\r\n    dst.SalesTerritoryCountry,\r\n    dcy.CurrencyName AS Currency\r\nFROM FactInternetSales AS fs\r\n    INNER JOIN DimProduct AS dp\r\n        ON fs.ProductKey = dp.ProductKey\r\n    INNER JOIN DimProductSubCategory AS dpsc\r\n        ON dp.ProductSubcategoryKey = dpsc.ProductSubcategoryKey\r\n    INNER JOIN DimSalesTerritory AS dst\r\n        ON fs.SalesTerritoryKey = dst.SalesTerritoryKey\r\n    INNER JOIN DimCurrency AS dcy\r\n        ON fs.CurrencyKey = dcy.CurrencyKey\r\nWHERE dst.SalesTerritoryCountry = 'United States'\r\n    AND dcy.CurrencyName = 'US Dollar'\r\n    AND dp.[Status] = 'Current'\r\nGROUP BY\r\n    dp.EnglishProductName,\r\n    dp.[Status],\r\n    dst.SalesTerritoryCountry,\r\n    dcy.CurrencyName\r\nORDER BY TotalSales DESC; ", "category": "Joins"}, {"name": "UNION.sql", "filename": "UNION.sql", "content": "--Sales and promo summary from FactInternetSales\r\nSELECT\r\n    fs.SalesOrderNumber AS OrderNumber,\r\n    fs.SalesOrderLineNumber AS OrderLineNumber,\r\n    fs.TaxAmt AS Taxes,\r\n    fs.OrderDate AS Date,\r\n    fs.Freight AS Freight,\r\n    fs.OrderQuantity AS Quantity,\r\n    dp.EnglishProductName,\r\n    dpsc.EnglishProductSubcategoryName AS SubCategory,\r\n    dpc.EnglishProductCategoryName AS ProductCategory,\r\n    dst.SalesTerritoryCountry AS Country,\r\n    dst.SalesTerritoryRegion AS Region,\r\n    dcy.CurrencyName AS Currency\r\n\r\nFROM FactInternetSales AS fs\r\n    INNER JOIN DimProduct AS dp\r\n        ON fs.ProductKey = dp.ProductKey\r\n    INNER JOIN DimProductSubcategory AS dpsc\r\n        ON dp.ProductSubcategoryKey = dpsc.ProductSubcategoryKey\r\n    INNER JOIN DimProductCategory AS dpc\r\n        ON dpsc.ProductCategoryKey = dpc.ProductCategoryKey\r\n    INNER JOIN DimSalesTerritory AS dst\r\n        ON fs.SalesTerritoryKey = dst.SalesTerritoryKey\r\n    INNER JOIN DimCurrency AS dcy\r\n        ON fs.CurrencyKey = dcy.CurrencyKey\r\n    AND YEAR(fs.OrderDate) IN (2012, 2013)\r\n\r\nUNION\r\n\r\n--Sales and promo summary from resellers, combined into one query using UNION. \r\nSELECT\r\n    fs.SalesOrderNumber AS OrderNumber,\r\n    fs.SalesOrderLineNumber AS OrderLineNumber,\r\n    fs.TaxAmt AS Taxes,\r\n    fs.OrderDate AS Date,\r\n    fs.Freight AS Freight,\r\n    fs.OrderQuantity AS Quantity,\r\n    dp.EnglishProductName,\r\n    dpsc.EnglishProductSubcategoryName AS SubCategory,\r\n    dpc.EnglishProductCategoryName AS ProductCategory,\r\n    dst.SalesTerritoryCountry AS Country,\r\n    dst.SalesTerritoryRegion AS Region,\r\n    dcy.CurrencyName AS Currency\r\n\r\nFROM FactResellerSales AS fs\r\n    INNER JOIN DimProduct AS dp\r\n        ON fs.ProductKey = dp.ProductKey\r\n    INNER JOIN DimProductSubcategory AS dpsc\r\n        ON dp.ProductSubcategoryKey = dpsc.ProductSubcategoryKey\r\n    INNER JOIN DimProductCategory AS dpc\r\n        ON dpsc.ProductCategoryKey = dpc.ProductCategoryKey\r\n    INNER JOIN DimSalesTerritory AS dst\r\n        ON fs.SalesTerritoryKey = dst.SalesTerritoryKey\r\n    INNER JOIN DimCurrency AS dcy\r\n        ON fs.CurrencyKey = dcy.CurrencyKey\r\n    AND YEAR(fs.OrderDate) IN (2012, 2013)\r\n\r\n", "category": "Joins"}, {"name": "Using Join to summarize data from DimProducts, FactInternetSale.sql", "filename": "Using_Join_to_summarize_data_from_DimProducts_FactInternetSale.sql", "content": "--Query returns top 5 best selling products from the North American territory as well as the quantity sold and total sales amounts of all those products.\r\n\t--All tables in the AdventureWorksDW.\r\nSELECT TOP 5 \r\n    EnglishProductName AS Name,\r\n    SUM(fs.OrderQuantity) AS Units,\r\n    SUM(fs.SalesAmount) AS Revenue\r\nFROM FactInternetSales AS fs\r\nINNER JOIN DimProduct AS dp  \r\nON  fs.ProductKey = dp.ProductKey\r\nINNER JOIN DimSalesTerritory AS dst  \r\nON fs.SalesTerritoryKey = dst.SalesTerritoryKey\r\nWHERE dst.SalesTerritoryCountry = N'North America'\r\nGROUP BY EnglishProductName\r\n\r\n\r\n", "category": "Joins"}, {"name": "Using Sub queries to calculate % total column.sql", "filename": "Using_Sub_queries_to_calculate__total_column.sql", "content": "--Basic use of a sub query SUM(SalesAmount)/(SELECT SUM(SalesAmount) FROM vwOrdersALL WHERE Country = N'United States' AND Source <> N'Web') to \r\n\t--calculate the % total column \r\nSELECT\r\n   Source AS Reseller,\r\n   SUM(SalesAmount) AS Sales  \r\n   SUM(SalesAmount)/(SELECT SUM(SalesAmount) FROM vwOrdersALL WHERE Country = N'United States' AND Source <> N'Web') AS PercentTotal\r\n   \r\nFROM vwOrdersALL\r\nWHERE Country = N'United States' AND Source <> N'Web'\r\nGROUP BY Source\r\nORDER BY Sales", "category": "SQL exercises"}, {"name": "CUBE.sql", "filename": "CUBE.sql", "content": "--Basic example of using the CUBE function to group region and product category whilst returning both subtotals and totals. \r\nSELECT \r\n    Region,\r\n    ProductCategory,\r\n    SUM(SalesAmount) AS TotalSales\r\n\r\nFROM vwOrdersALL\r\nGROUP BY CUBE(Region,ProductCategory)\r\nORDER BY TotalSales Desc;\r\n", "category": "Aggregations"}, {"name": "Subqueries.sql", "filename": "Subqueries.sql", "content": "--Creating dynamic results using subqueires. \r\nSELECT\r\nInvoiceLineNumber,\r\nOrderDate,\r\nSalesAmount,\r\nProductName,\r\nProductSubcategory\r\n\r\nFROM VWOrdersALL\r\nWHERE OrderDate = (SELECT MAX(OrderDate) FROM VWOrdersALL)", "category": "Subqueries"}, {"name": "USING CAST TO CHANGE DATA TYPES FOR CALCULATIONS IN SQL.sql", "filename": "USING_CAST_TO_CHANGE_DATA_TYPES_FOR_CALCULATIONS_IN_SQL.sql", "content": "--Using CAST to change ReorderPoint ane SafetyStockLevel to decimals, to compute %OfSafetyStock column. \r\n--The ORDERBY clause at the bottom puts the query result in DESC by %OfSafetyStock. (Written in the OrderBy clause as \r\n--CAST(ReorderPoint AS DECIMAL(8,4)) / CAST(SafetyStockLevel AS DECIMAL(8,4))\r\n\r\nSELECT\r\n    CASE\r\n        WHEN EnglishProductName = 'Blade' THEN 'Blade'\r\n        ELSE 'Internal Combustion Engine'\r\n    END AS ProductCategory,\r\n    CAST(ReorderPoint AS DECIMAL(8,4)) / CAST(SafetyStockLevel AS DECIMAL(8,4)) AS [%OfSafetyStock]\r\nFROM DimProduct\r\nWHERE [STATUS] = 'Current'\r\nGROUP BY\r\n    CASE\r\n        WHEN EnglishProductName = 'Blade' THEN 'Blade'\r\n        ELSE 'Internal Combustion Engine'\r\n    END,\r\n    ReorderPoint,\r\n    SafetyStockLevel\r\nORDER BY CAST(ReorderPoint AS DECIMAL(8,4)) / CAST(SafetyStockLevel AS DECIMAL(8,4)) DESC;", "category": "Data transformation"}, {"name": "USING COALESCE TO ERASE NULLS.sql", "filename": "USING_COALESCE_TO_ERASE_NULLS.sql", "content": "SELECT TOP 35\r\n    FirstName,\r\n    COALESCE(MiddleName, 'N/A',) AS MiddleName,\r\n    LastName,\r\n    EmailAddress,\r\n    Phone,\r\n    AddressLine1,\r\n    YearlyIncome,\r\n    CASE\r\n        WHEN YearlyIncome < 100000 THEN 'Low Income'\r\n        WHEN YearlyIncome BETWEEN 110000 AND 200000 THEN 'Middle Income'\r\n        ELSE 'High Income'\r\n    END AS SocialClass\r\nFROM DimCustomer\r\nWHERE CASE\r\n        WHEN YearlyIncome < 100000 THEN 'Low Income'\r\n        WHEN YearlyIncome BETWEEN 110000 AND 200000 THEN 'Middle Income'\r\n        ELSE 'High Income'\r\n    END = 'High Income'\r\nORDER BY YearlyIncome DESC, SocialClass DESC;\r\n", "category": "Data transformation"}, {"name": "(CASE WHEN) Categorizing Data With Multiple Conditions.txt", "filename": "CASE_WHEN_Categorizing_Data_With_Multiple_Conditions.txt", "content": "SELECT TOP 35\r\n    FirstName,\r\n    LastName,\r\n    EmailAddress,\r\n    Phone,\r\n    AddressLine1,\r\n    YearlyIncome,\r\n    CASE\r\n        WHEN YearlyIncome < 100000 THEN 'Low Income'\r\n        WHEN YearlyIncome BETWEEN 110000 AND 200000 THEN 'Middle Income'\r\n        ELSE 'High Income'\r\n    END AS SocialClass\r\nFROM DimCustomer\r\nWHERE YearlyIncome BETWEEN 100000 AND 150000\r\nORDER BY YearlyIncome DESC\r\n", "category": "Conditional logic"}];
+const list = document.getElementById('file-list');
+const code = document.getElementById('code');
+const search = document.getElementById('search');
+let active = 0;
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function highlight(line){
+  // Highlight comments first, then strings, numbers, and T-SQL keywords.
+  let out=escapeHtml(line);
+  const parts=[];
+  out=out.replace(/(--.*)$/g,m=>{parts.push(m);return `\u0000${parts.length-1}\u0000`;});
+  out=out.replace(/('(?:''|[^'])*')/g,'<span class="string">$1</span>');
+  out=out.replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="number">$1</span>');
+  out=out.replace(/\b(SELECT|FROM|WHERE|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|AS|AND|OR|NOT|IN|IS|NULL|GROUP|BY|ORDER|DESC|ASC|UNION|ALL|TOP|CASE|WHEN|THEN|ELSE|END|WITH|HAVING|DISTINCT|CAST|DECIMAL|YEAR|CUBE|BETWEEN|LIKE|OVER|PARTITION)\b/gi,'<span class="keyword">$1</span>');
+  out=out.replace(/\b(SUM|AVG|COUNT|MIN|MAX|ISNULL|COALESCE)\b/gi,'<span class="function">$1</span>');
+  out=out.replace(/\u0000(\d+)\u0000/g,(_,i)=>`<span class="comment">${parts[Number(i)]}</span>`);
+  return out || '&nbsp;';
+}
+function renderCode(file){
+  const lines=file.content.replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n');
+  code.innerHTML=lines.map((line,i)=>`<span class="line"><span class="ln">${i+1}</span><span class="src">${highlight(line)}</span></span>`).join('');
+  document.getElementById('active-name').textContent=file.name;
+  document.getElementById('category').textContent=file.category;
+  document.getElementById('line-count').textContent=`${lines.length} lines`;
+  document.querySelectorAll('.file').forEach((el,i)=>el.classList.toggle('active',files.indexOf(file)===Number(el.dataset.index)));
+}
+function renderList(){
+  const q=search.value.toLowerCase().trim();
+  const visible=files.map((f,i)=>({...f,index:i})).filter(f=>(f.name+' '+f.category+' '+f.content).toLowerCase().includes(q));
+  const groups=[...new Set(visible.map(f=>f.category))];
+  list.innerHTML=groups.map(group=>`<div class="group-label">${escapeHtml(group)}</div>`+visible.filter(f=>f.category===group).map(f=>`<button class="file ${f.index===active?'active':''}" data-index="${f.index}"><span class="file-icon">SQL</span><span class="file-name">${escapeHtml(f.name)}</span></button>`).join('')).join('') || '<div class="empty">No matching queries found.</div>';
+  list.querySelectorAll('.file').forEach(btn=>btn.addEventListener('click',()=>{active=Number(btn.dataset.index);renderList();renderCode(files[active]);}));
+  document.getElementById('file-count').textContent=`${visible.length} files`;
+}
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(files[active].content);document.getElementById('copy').textContent='Copied!';setTimeout(()=>document.getElementById('copy').textContent='Copy SQL',1300);}
+  catch(e){document.getElementById('copy').textContent='Copy unavailable';}
+});
+document.getElementById('download').addEventListener('click',()=>{
+  const f=files[active],blob=new Blob([f.content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=f.filename;a.click();URL.revokeObjectURL(url);
+});
+search.addEventListener('input',renderList);
+document.getElementById('query-count').textContent=`${files.length} SQL exercises`;
+renderList();renderCode(files[0]);
+</script>
+</body>
+</html>
